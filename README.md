@@ -25,15 +25,19 @@ Every generated test exists because it catches a specific, realistic bug.
 
 ```bash
 # Global (available in every project)
-curl -o ~/.claude/commands/test-gen.md \
-  https://raw.githubusercontent.com/AttilahTheDumb/test-gen-skill/main/test-gen.md
+mkdir -p ~/.claude/commands
+curl -fsSL -o test-gen.md.download \
+  https://raw.githubusercontent.com/AttilahTheDumb/test-gen-skill/45aca3be7a30a885feec2b4569166b9ca046559e/test-gen.md
+# Review the downloaded command, then install if the destination is free.
+cp -n test-gen.md.download ~/.claude/commands/test-gen.md
 ```
 
 Or clone and copy:
 
 ```bash
 git clone https://github.com/AttilahTheDumb/test-gen-skill
-cp test-gen-skill/test-gen.md ~/.claude/commands/
+mkdir -p ~/.claude/commands
+cp -n test-gen-skill/test-gen.md ~/.claude/commands/
 ```
 
 Restart Claude Code. That's it.
